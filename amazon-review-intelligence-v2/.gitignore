@@ -1,0 +1,68 @@
+# ── Python ──────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual Environments ─────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Jupyter ──────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Data (too large for GitHub) ──────
+data/*.csv
+data/*.json
+data/*.parquet
+data/*.xlsx
+!data/.gitkeep
+
+# ── Model files ──────────────────────
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.pt
+!models/.gitkeep
+
+# ── Output files ─────────────────────
+outputs/*.csv
+!outputs/.gitkeep
+# Keep charts in outputs — they're small PNGs
+# outputs/*.png  ← commented out so charts ARE committed
+
+# ── Secrets & Config ─────────────────
+.env
+.env.local
+config.yaml
+secrets.toml
+.streamlit/secrets.toml
+
+# ── OS ───────────────────────────────
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+
+# ── IDE ──────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────
+*.log
+logs/
+
+# Secrets — NEVER commit these
+.env
+.streamlit/secrets.toml
