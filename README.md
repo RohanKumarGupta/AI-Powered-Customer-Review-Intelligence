@@ -10,9 +10,7 @@
 
 ### An end-to-end NLP pipeline that transforms 700,000+ Amazon reviews into actionable product intelligence — deployed as a live interactive dashboard.
 
-**[🚀 Live Demo](https://YOUR-USERNAME-amazon-review-intelligence.streamlit.app)** &nbsp;|&nbsp; **[📓 Analysis Notebook](analysis/)** &nbsp;|&nbsp; **[📊 Sample Data](data/)**
-
-<!-- REPLACE the Live Demo URL above after deploying on Streamlit Cloud -->
+**[🚀 Live Demo](https://RohanKumarGupta-amazon-review-intelligence.streamlit.app)** &nbsp;|&nbsp; **[📓 Analysis Notebook](analysis/)** &nbsp;|&nbsp; **[📊 Sample Data](data/)**
 
 </div>
 
@@ -20,14 +18,14 @@
 
 ## 📸 Screenshots
 
-> *(After deploying, take screenshots of each tab and place them in the `screenshots/` folder, then update these paths.)*
+> _(After deploying, take screenshots of each tab and place them in the `screenshots/` folder, then update these paths.)_
 
-| Executive Summary | Aspect Analysis |
-|:-:|:-:|
+|                     Executive Summary                      |                    Aspect Analysis                     |
+| :--------------------------------------------------------: | :----------------------------------------------------: |
 | ![Executive Summary](screenshots/01_executive_summary.png) | ![Aspect Analysis](screenshots/02_aspect_analysis.png) |
 
-| Word Clouds | Topic Modeling |
-|:-:|:-:|
+|                  Word Clouds                  |            Topic Modeling            |
+| :-------------------------------------------: | :----------------------------------: |
 | ![Word Clouds](screenshots/03_wordclouds.png) | ![Topics](screenshots/04_topics.png) |
 
 ---
@@ -37,6 +35,7 @@
 E-commerce brands receive **millions of product reviews every week** and currently process them manually — a slow, expensive, and incomplete process. A single analyst can read perhaps 200 reviews a day. This system reads and categorises **50,000 in under 4 minutes**.
 
 This project builds an automated NLP intelligence pipeline that:
+
 - Scores every review as Positive / Neutral / Negative using VADER sentiment
 - Extracts how customers feel about **specific product aspects** — not just overall sentiment
 - Automatically discovers **hidden themes** across thousands of reviews using LDA topic modeling
@@ -46,29 +45,29 @@ This project builds an automated NLP intelligence pipeline that:
 
 ## 📊 Dataset
 
-| Property | Value |
-|---|---|
-| **Source** | [Amazon Reviews 2023 — McAuley Lab, UCSD](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
-| **Category** | Beauty & Personal Care / Hair Care |
-| **Total reviews** | 701,529 |
-| **Date range** | 2001 – 2023 |
-| **Unique products** | 25,267 ASINs |
-| **Verified purchases** | 85.6% |
-| **Avg star rating** | 4.07 ★ |
+| Property               | Value                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Source**             | [Amazon Reviews 2023 — McAuley Lab, UCSD](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
+| **Category**           | Beauty & Personal Care / Hair Care                                                                         |
+| **Total reviews**      | 701,529                                                                                                    |
+| **Date range**         | 2001 – 2023                                                                                                |
+| **Unique products**    | 25,267 ASINs                                                                                               |
+| **Verified purchases** | 85.6%                                                                                                      |
+| **Avg star rating**    | 4.07 ★                                                                                                     |
 
 ### Column Schema
 
-| Column | Type | Description |
-|---|---|---|
-| `rating` | int | Star rating (1–5) |
-| `title` | str | Review headline |
-| `text` | str | Full review body |
-| `asin` | str | Amazon product ID |
-| `parent_asin` | str | Parent product family ID |
-| `user_id` | str | Anonymised reviewer ID |
-| `timestamp` | int | Unix timestamp of review |
-| `helpful_vote` | int | Number of "helpful" votes received |
-| `verified_purchase` | bool | Whether buyer is verified |
+| Column              | Type | Description                        |
+| ------------------- | ---- | ---------------------------------- |
+| `rating`            | int  | Star rating (1–5)                  |
+| `title`             | str  | Review headline                    |
+| `text`              | str  | Full review body                   |
+| `asin`              | str  | Amazon product ID                  |
+| `parent_asin`       | str  | Parent product family ID           |
+| `user_id`           | str  | Anonymised reviewer ID             |
+| `timestamp`         | int  | Unix timestamp of review           |
+| `helpful_vote`      | int  | Number of "helpful" votes received |
+| `verified_purchase` | bool | Whether buyer is verified          |
 
 > **Note:** The full 700K-row CSV is excluded from this repo (file size). Download it from the link above or use the included `data/sample_reviews.csv` (5,000 rows) to run the dashboard immediately.
 
@@ -78,44 +77,45 @@ This project builds an automated NLP intelligence pipeline that:
 
 > Derived from analysis of 50,000 reviews (representative sample).
 
-| Metric | Value |
-|---|---|
-| Positive sentiment | **81.4%** |
-| Negative sentiment | **12.7%** |
-| Neutral sentiment | **5.9%** |
-| Most praised aspect | **Ingredients** (score: 0.599) |
-| Biggest pain point | **Packaging** (score: 0.347) |
-| Peak review year | **2020–2021** (COVID e-commerce boom) |
-| Avg helpful votes for 1★ reviews | **3.8×** higher than 5★ reviews |
+| Metric                           | Value                                 |
+| -------------------------------- | ------------------------------------- |
+| Positive sentiment               | **81.4%**                             |
+| Negative sentiment               | **12.7%**                             |
+| Neutral sentiment                | **5.9%**                              |
+| Most praised aspect              | **Ingredients** (score: 0.599)        |
+| Biggest pain point               | **Packaging** (score: 0.347)          |
+| Peak review year                 | **2020–2021** (COVID e-commerce boom) |
+| Avg helpful votes for 1★ reviews | **3.8×** higher than 5★ reviews       |
 
 ### Aspect Sentiment Breakdown
 
-| Aspect | Avg VADER Score | Dominant Sentiment |
-|---|---|---|
-| Ingredients | 0.599 | 🟢 Positive |
-| Scent / Fragrance | 0.521 | 🟢 Positive |
-| Value for Money | 0.483 | 🟢 Positive |
-| Effectiveness | 0.442 | 🟡 Mixed |
-| Texture / Feel | 0.348 | 🟡 Mixed |
-| Packaging | 0.347 | 🔴 Most complaints |
+| Aspect            | Avg VADER Score | Dominant Sentiment |
+| ----------------- | --------------- | ------------------ |
+| Ingredients       | 0.599           | 🟢 Positive        |
+| Scent / Fragrance | 0.521           | 🟢 Positive        |
+| Value for Money   | 0.483           | 🟢 Positive        |
+| Effectiveness     | 0.442           | 🟡 Mixed           |
+| Texture / Feel    | 0.348           | 🟡 Mixed           |
+| Packaging         | 0.347           | 🔴 Most complaints |
 
 ### 7 Topics Discovered (LDA)
 
-| Topic | Top Keywords |
-|---|---|
-| Product Scent | smell, scent, fragrance, aroma, nice smell |
-| Hair & Texture | hair, smooth, silky, feel, soft, thick |
-| Moisturising | skin, moisturiser, dry, hydrating, face |
+| Topic              | Top Keywords                                    |
+| ------------------ | ----------------------------------------------- |
+| Product Scent      | smell, scent, fragrance, aroma, nice smell      |
+| Hair & Texture     | hair, smooth, silky, feel, soft, thick          |
+| Moisturising       | skin, moisturiser, dry, hydrating, face         |
 | Ingredient Quality | natural, organic, sulfate-free, paraben, gentle |
-| Packaging | bottle, pump, leak, container, cap |
-| Price & Value | price, worth, expensive, value, money |
-| Effectiveness | works, results, difference, helped, improved |
+| Packaging          | bottle, pump, leak, container, cap              |
+| Price & Value      | price, worth, expensive, value, money           |
+| Effectiveness      | works, results, difference, helped, improved    |
 
 ---
 
 ## 🧠 Methods
 
 ### 1. VADER Sentiment Analysis
+
 Rule-based lexicon model tuned for short social media / review text. Produces a compound score from −1 (very negative) to +1 (very positive).
 
 ```
@@ -127,6 +127,7 @@ Otherwise     → Neutral
 Chosen over transformer models for this dataset because it runs in seconds on 50K reviews without a GPU, and achieves strong agreement with star ratings (Pearson r ≈ 0.74).
 
 ### 2. Aspect-Based Sentiment
+
 Window extraction: locate an aspect keyword in the review text → extract ±60 characters of surrounding context → score that window with VADER.
 
 ```python
@@ -140,10 +141,13 @@ ASPECTS = {
 Gives granular sentiment per attribute rather than a single positive/negative label per review.
 
 ### 3. LDA Topic Modeling
+
 Latent Dirichlet Allocation via scikit-learn. Vectorised with TF-IDF CountVectorizer (3,000 features, bigrams), then decomposed into 7 latent topics. Each review assigned a dominant topic + probability score.
 
 ### 4. (Optional) BERTopic Upgrade
+
 For higher accuracy with GPU support:
+
 ```python
 # Uncomment in 02_topic_modeling.py
 from bertopic import BERTopic
@@ -220,7 +224,7 @@ amazon-review-intelligence/
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/YOUR-USERNAME/amazon-review-intelligence.git
+git clone https://github.com/RohanKumarGupta/amazon-review-intelligence.git
 cd amazon-review-intelligence
 
 # 2. Create and activate virtual environment
@@ -247,7 +251,7 @@ streamlit run app.py
 ### Option B — Quick demo (sample data, no download needed)
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/amazon-review-intelligence.git
+git clone https://github.com/RohanKumarGupta/amazon-review-intelligence.git
 cd amazon-review-intelligence
 pip install -r requirements.txt
 streamlit run app.py
@@ -258,7 +262,7 @@ streamlit run app.py
 
 ```python
 # In a Colab cell:
-!git clone https://github.com/YOUR-USERNAME/amazon-review-intelligence.git
+!git clone https://github.com/RohanKumarGupta/amazon-review-intelligence.git
 %cd amazon-review-intelligence
 !pip install -r requirements.txt
 !pip install pyngrok
@@ -275,16 +279,17 @@ print(public_url)
 
 The Streamlit app has **5 interactive tabs**:
 
-| Tab | Features |
-|---|---|
-| **📊 Overview** | 4 KPI cards · Rating bar chart · Sentiment pie · Monthly trend line |
-| **🎯 Aspect Analysis** | Per-aspect VADER score · Stacked sentiment bar · Rating by aspect · Aspect drill-down |
-| **☁️ Word Clouds** | Toggle Positive / Negative / All · Auto-refreshes on filter change |
-| **🧩 Topic Modeling** | LDA bar charts per topic · Topic count slider (4–12) |
-| **🔍 Review Explorer** | Filter by sentiment + rating + keyword · Download filtered CSV |
-| **🤖 AI Assistant** | Chat with Gemini AI · 8 suggested questions · Full conversation history · Grounded in your dataset |
+| Tab                    | Features                                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| **📊 Overview**        | 4 KPI cards · Rating bar chart · Sentiment pie · Monthly trend line                                |
+| **🎯 Aspect Analysis** | Per-aspect VADER score · Stacked sentiment bar · Rating by aspect · Aspect drill-down              |
+| **☁️ Word Clouds**     | Toggle Positive / Negative / All · Auto-refreshes on filter change                                 |
+| **🧩 Topic Modeling**  | LDA bar charts per topic · Topic count slider (4–12)                                               |
+| **🔍 Review Explorer** | Filter by sentiment + rating + keyword · Download filtered CSV                                     |
+| **🤖 AI Assistant**    | Chat with Gemini AI · 8 suggested questions · Full conversation history · Grounded in your dataset |
 
 **Sidebar controls:**
+
 - CSV path input
 - Rows to load (5K – 100K)
 - Year range slider
@@ -303,6 +308,7 @@ The Streamlit app has **5 interactive tabs**:
 4. Click **Deploy** — live URL in ~3 minutes
 
 Your URL will be:
+
 ```
 https://YOUR-USERNAME-amazon-review-intelligence-app-XXXXX.streamlit.app
 ```
@@ -325,19 +331,19 @@ services:
 
 ## 🛠️ Tech Stack
 
-| Layer | Tool | Purpose |
-|---|---|---|
-| Language | Python 3.10+ | Core language |
-| Data | pandas, numpy | Loading, filtering, aggregation |
-| NLP | vaderSentiment | Sentiment scoring |
-| NLP | spaCy | Tokenisation, NER |
-| ML | scikit-learn | LDA, TF-IDF vectorization |
-| Visualisation | plotly | Interactive dashboard charts |
-| Visualisation | matplotlib, seaborn | Static analysis charts |
-| Visualisation | wordcloud | Word cloud generation |
-| Dashboard | Streamlit | Web app framework |
-| AI | Google Gemini 2.0 Flash | Natural language Q&A on review data |
-| Deployment | Streamlit Cloud | Free hosting |
+| Layer         | Tool                    | Purpose                             |
+| ------------- | ----------------------- | ----------------------------------- |
+| Language      | Python 3.10+            | Core language                       |
+| Data          | pandas, numpy           | Loading, filtering, aggregation     |
+| NLP           | vaderSentiment          | Sentiment scoring                   |
+| NLP           | spaCy                   | Tokenisation, NER                   |
+| ML            | scikit-learn            | LDA, TF-IDF vectorization           |
+| Visualisation | plotly                  | Interactive dashboard charts        |
+| Visualisation | matplotlib, seaborn     | Static analysis charts              |
+| Visualisation | wordcloud               | Word cloud generation               |
+| Dashboard     | Streamlit               | Web app framework                   |
+| AI            | Google Gemini 2.0 Flash | Natural language Q&A on review data |
+| Deployment    | Streamlit Cloud         | Free hosting                        |
 
 ---
 
@@ -404,15 +410,15 @@ Amazon Review Intelligence System                          [GitHub] [Live Demo]
 
 ## 📚 References & Resources
 
-| Resource | Link |
-|---|---|
+| Resource                    | Link                                                                                                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Amazon Reviews 2023 Dataset | [huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
-| VADER Sentiment Paper | [github.com/cjhutto/vaderSentiment](https://github.com/cjhutto/vaderSentiment) |
-| LDA — scikit-learn Docs | [scikit-learn.org/LDA](https://scikit-learn.org/stable/modules/decomposition.html#latentdirichletallocation) |
-| BERTopic Documentation | [maartengr.github.io/BERTopic](https://maartengr.github.io/BERTopic/) |
-| Streamlit Docs | [docs.streamlit.io](https://docs.streamlit.io) |
-| Streamlit Community Cloud | [share.streamlit.io](https://share.streamlit.io) |
-| HuggingFace Transformers | [huggingface.co/docs/transformers](https://huggingface.co/docs/transformers) |
+| VADER Sentiment Paper       | [github.com/cjhutto/vaderSentiment](https://github.com/cjhutto/vaderSentiment)                                             |
+| LDA — scikit-learn Docs     | [scikit-learn.org/LDA](https://scikit-learn.org/stable/modules/decomposition.html#latentdirichletallocation)               |
+| BERTopic Documentation      | [maartengr.github.io/BERTopic](https://maartengr.github.io/BERTopic/)                                                      |
+| Streamlit Docs              | [docs.streamlit.io](https://docs.streamlit.io)                                                                             |
+| Streamlit Community Cloud   | [share.streamlit.io](https://share.streamlit.io)                                                                           |
+| HuggingFace Transformers    | [huggingface.co/docs/transformers](https://huggingface.co/docs/transformers)                                               |
 
 ---
 
@@ -436,10 +442,10 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 
 ## 👤 Author
 
-**Your Name**
-- LinkedIn: [linkedin.com/in/YOUR-PROFILE](https://linkedin.com/in/YOUR-PROFILE)
-- GitHub: [@YOUR-USERNAME](https://github.com/YOUR-USERNAME)
-- Portfolio: [your-portfolio.com](https://your-portfolio.com)
+**Rohan Kumar Gupta**
+
+- LinkedIn: [linkedin.com/in/rohan-kumar-gupta-a5b100261](https://www.linkedin.com/in/rohan-kumar-gupta-a5b100261/)
+- GitHub: [@RohanKumarGupta](https://github.com/RohanKumarGupta)
 
 ---
 
@@ -447,7 +453,7 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 
 ⭐ **If this project helped you, please star the repo!** ⭐
 
-*Built as a portfolio project for Data Analyst / Data Science roles*
-*Domain: NLP · Sentiment Analysis · Topic Modeling · Dashboard Deployment*
+_Built as a portfolio project for Data Analyst / Data Science roles_
+_Domain: NLP · Sentiment Analysis · Topic Modeling · Dashboard Deployment_
 
 </div>
